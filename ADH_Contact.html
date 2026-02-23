@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact Us – Art D Hope</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Rock+Salt&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+  <style>
+    /* ================= RESET (FROM HOMEPAGE) ================= */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #fafafa; color: #111; font-family: "Rock Salt"; }
+
+    /* ================= HEADER WRAPPER ================= */
+    .site-header {
+      position: relative;
+      padding: 20px 60px;
+      background: #fafafa;
+      border-bottom: 3px solid #000;
+    }
+
+    .site-header::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      border-bottom: 2px dashed #000;
+      transform: rotate(-1deg) translateX(-3px);
+      pointer-events: none;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo-box {
+      width: 50px;
+      height: 50px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border: 3px solid #000;
+    }
+
+    .logo-box::before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border: 2px dashed #000;
+      transform: rotate(9deg);
+      pointer-events: none;
+    }
+
+    .logo-box img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+    }
+
+    .nav-area {
+      flex: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo-text {
+      font-size: 26px;
+      text-decoration: none;
+      color: #111;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-size: 18px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #111;
+    }
+
+    /* ================= MAIN CONTENT ================= */
+    .main-content {
+      padding: 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 70vh;
+    }
+
+    .page-title {
+      font-size: 38px;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    /* CONTACT CARD (SCRIBBLE STYLE) */
+    .contact-card {
+      position: relative;
+      background: #fff;
+      border: 3px solid #000;
+      padding: 40px;
+      width: 100%;
+      max-width: 500px;
+      font-family: "Patrick Hand", cursive;
+    }
+
+    .contact-card::before {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      border: 2px dashed #000;
+      transform: rotate(1.5deg);
+      pointer-events: none;
+    }
+
+    .contact-card h2 {
+      font-family: "Rock Salt";
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: #1f3c88;
+    }
+
+    .info-group {
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+
+    .label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .value {
+      color: #333;
+    }
+
+    /* ================= FOOTER (EXACT MATCH) ================= */
+    footer {
+      position: relative;
+      padding: 20px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 3px solid #000;
+      margin-top: 40px;
+    }
+
+    footer::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -8px;
+      border-top: 2px dashed #000;
+      transform: rotate(1deg);
+      pointer-events: none;
+    }
+
+    .footer-icons { display: flex; align-items: center; gap: 10px; }
+    .info-box, .person-box {
+      width: 22px; height: 22px; border: 2px solid #000;
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; color: #000;
+    }
+    .person-head { width: 6px; height: 6px; background: #000; border-radius: 50%; }
+    .person-body { width: 10px; height: 6px; background: #000; border-radius: 6px 6px 0 0; }
+
+    .socials { display: flex; gap: 12px; }
+    .socials a { color: #111; font-size: 18px; text-decoration: none; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-area { flex-direction: column; gap: 10px; }
+      footer { flex-direction: column; gap: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo-box">
+        <img src="STAR logo.jpeg" alt="Logo">
+      </div>
+      <div class="nav-area">
+        <a href="ADH_Home_Page.html" class="logo-text">Art D Hope</a>
+        <nav class="nav-links">
+          <a href="ADH_Home_Page.html">Home</a>
+          <!-- <a href="ADH_Digital_art.php">Digital Art</a> -->
+          <a href="upload.php">Upload</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <div class="main-content">
+    <h1 class="page-title">Get in Touch</h1>
+    
+    <div class="contact-card">
+      <h2>Amit Kumar Yadav</h2>
+      
+      <div class="info-group">
+        <span class="label">Email:</span>
+        <span class="value">akyadav151947@gmail.com</span>
+      </div>
+
+      <div class="info-group">
+        <span class="label">Phone:</span>
+        <span class="value">+91 12345 67890</span>
+      </div>
+
+      <div class="info-group">
+        <span class="label">Address:</span>
+        <span class="value">Mumbai, India</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-icons">
+      <a href="ADH_Home_Page.html" class="info-box"><b>i</b></a>
+      <a href="#" class="person-box">
+        <span class="person-head"></span>
+        <span class="person-body"></span>
+      </a>
+    </div>
+    <span>Thanks for visiting!</span>
+    <div class="socials">
+      <a href="mailto:akyadav151947@gmail.com"><i class="fa-sharp fa-regular fa-envelope"></i></a>
+      <a href="https://www.instagram.com/xx_amit_09_/"><i class="fa-brands fa-instagram"></i></a>
+      <a href="https://github.com/Amityadav261103"><i class="fa-brands fa-github"></i></a>
+    </div>
+  </footer>
+
+</body>
+</html>

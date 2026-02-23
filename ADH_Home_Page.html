@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Art D Hope</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Scribble Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Rock+Salt&display=swap" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    /* ================= RESET ================= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #fafafa;
+      color: #111;
+      font-family: "Rock Salt";
+    }
+
+    .scribble-divider {
+      position: relative;
+      width: 100%;
+      height: 0;
+      margin: 40px 0;
+      /* SOLID STRAIGHT LINE */
+      border-top: 3px solid #000;
+    }
+
+    /* TILTED DASHED SCRIBBLE LINE */
+    .scribble-divider::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      transform: rotate(1.5deg) translateX(-4px);
+      top: -6px;
+      border-top: 2px dashed #000;
+      transform: rotate(1.5deg);
+      pointer-events: none;
+    }
+
+
+    /* ================= SCRIBBLE BORDER ================= */
+    /* .scribble-border {
+      position: relative;
+    }
+
+    .scribble-border::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border: 2px dashed #000;
+      transform: rotate(2deg);
+      pointer-events: none;
+    } */
+
+    /* ================= HEADER WRAPPER ================= */
+    .site-header {
+      position: relative;
+      padding: 20px 60px;
+      background: #fafafa;
+
+      /* SOLID HEADER DIVIDER */
+      border-bottom: 3px solid #000;
+    }
+
+    /* DASHED SCRIBBLE HEADER DIVIDER */
+    .site-header::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      border-bottom: 2px dashed #000;
+      transform: rotate(-1deg) translateX(-3px);
+      pointer-events: none;
+    }
+
+    /* ================= HEADER LAYOUT ================= */
+    .header-inner {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    /* ================= LOGO BOX ================= */
+    .logo-box {
+      width: 50px;
+      height: 50px;
+      background: #fff;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-box img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+    }
+
+    /* ================= BRAND + NAV ================= */
+    .nav-area {
+      flex: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* BRAND TEXT */
+    .logo-text {
+      font-family: "Rock Salt", cursive;
+      font-size: 26px;
+      text-decoration: none;
+      color: #111;
+    }
+
+    /* ================= NAV LINKS ================= */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 18px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #111;
+    }
+
+    /* ================= DUAL BORDER UTILITY ================= */
+    .dual-border {
+      position: relative;
+      background: #fafafa;
+      border: 3px solid #000;
+      padding: 6px 14px;
+      z-index: 0;
+      /* creates local stacking context */
+    }
+
+    /* DASHED SCRIBBLE BORDER */
+    .logo-box.dual-border::before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border: 2px dashed #000;
+      transform: rotate(9deg);
+      pointer-events: none;
+      z-index: 1;
+      /* ABOVE solid border, BELOW nothing else */
+    }
+
+    .login-btn.dual-border::before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border: 2px dashed #000;
+      transform: rotate(3deg);
+      pointer-events: none;
+      z-index: 1;
+      /* ABOVE solid border, BELOW nothing else */
+    }
+
+    /* ================= LOGIN BUTTON ================= */
+    .login-btn {
+      font-family: "Rock Salt", cursive;
+      font-size: 16px;
+    }
+
+
+    /* ================= HERO ================= */
+    .hero {
+      padding: 60px;
+    }
+
+    .hero h1 {
+      font-size: 38px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 span {
+      color: #2b67c9;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 25px;
+    }
+
+
+    .hero-buttons button,
+    .category-buttons button {
+      position: relative;
+      z-index: 1;
+      font-family: "Rock Salt", cursive;
+      font-size: 20px;
+      padding: 14px 34px;
+      border: 3px solid #000;
+      /* button content ABOVE */
+    }
+
+    .hero-buttons button::before,
+    .category-buttons button::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      font-size: 20px;
+      padding: 14px 34px;
+      border: 3px dashed #000;
+      transform: rotate(2deg);
+      pointer-events: none;
+      z-index: -1;
+      /* dashed border BEHIND */
+    }
+
+    .explore {
+      background: #1f3c88;
+      color: #fff;
+    }
+
+    .hero-buttons {
+      background: transparent;
+    }
+
+
+
+    /* ================= CATEGORIES ================= */
+ .categories {
+  padding: 40px 60px;
+}
+
+.categories h2 {
+  font-size: 26px;
+  margin-bottom: 16px;
+}
+
+.category-buttons {
+  display: flex;
+  gap: 150px;   /* SAME spacing as before */
+}
+.category-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 10px 18px;     /* SAME as old .category */
+  font-size: 18px;
+  font-family: "Rock Salt", cursive;
+
+  border: 3px solid #000;
+  background: transparent;
+  color: #111;
+  text-decoration: none;
+
+  position: relative;
+}
+
+/* scribble dashed border (same look as buttons) */
+.category-btn::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 2px dashed #000;
+  transform: rotate(2deg);
+  pointer-events: none;
+}
+
+    /* ================= ABOUT ================= */
+    .about {
+      padding: 60px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 50px;
+    }
+
+    .about h2 {
+      font-size: 26px;
+      margin-bottom: 20px;
+    }
+
+    .about p {
+      font-size: 18px;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .photo-frame {
+      transform: rotate(2deg);
+      width: 100%;
+      border: 4px solid #000;
+      position: relative;
+      background: #fff;
+    }
+
+    /* SCRIBBLE FRAME LINES */
+    .photo-frame::before {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      border: 3px dashed #000;
+      transform: rotate(-2deg);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-img {
+      background: #ddd;
+      height: 260px;
+    }
+
+    /* HAND DRAWN CORNERS */
+    .corner {
+      width: 28px;
+      height: 28px;
+      border: 3px solid #000;
+      background: #efefef;
+      position: absolute;
+      transform: rotate(10deg);
+    }
+
+    .corner.tl {
+      top: -16px;
+      left: -16px;
+    }
+
+    .corner.tr {
+      top: -16px;
+      right: -16px;
+    }
+
+    .corner.bl {
+      bottom: -16px;
+      left: -16px;
+    }
+
+    .corner.br {
+      bottom: -16px;
+      right: -16px;
+    }
+
+
+    /* ================= JOIN ================= */
+    .join {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .join h3 {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .join .btn a {
+    color: #ffffff;
+    text-decoration: none;
+    display: block; /* Ensures the whole button area is clickable */
+}
+
+    /* BASE BUTTON — SAME AS HERO BUTTONS */
+    .btn {
+      position: relative;
+      z-index: 1;
+
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      font-family: "Rock Salt", cursive;
+      font-size: 20px;
+
+      padding: 14px 34px;
+      border: 3px solid #000;
+
+      background: transparent;
+      color: #111;
+
+      cursor: pointer;
+    }
+
+    /* PRIMARY (BLUE) — SAME AS EXPLORE ART */
+    .btn.primary {
+      background: #1f3c88;
+      color: #fff;
+    }
+
+    /* SCRIBBLE DASHED BORDER — SAME LOGIC */
+    .scribble-border::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+
+      border: 3px dashed #000;
+      transform: rotate(2deg);
+
+      pointer-events: none;
+      z-index: -1;
+      /* dashed border BEHIND */
+    }
+
+
+    /* ================= FOOTER ================= */
+    footer {
+      position: relative;
+      padding: 20px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 16px;
+
+      /* SOLID STRAIGHT BORDER */
+      border-top: 3px solid #000;
+    }
+
+    /* TILTED DASHED SCRIBBLE BORDER */
+    footer::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      transform: rotate(1deg) translateX(-4px);
+      top: -8px;
+      border-top: 2px dashed #000;
+      transform: rotate(1deg);
+      pointer-events: none;
+    }
+
+    .footer-icons {
+      display: flex;
+      align-items: center;
+      /* 🔥 forces same vertical line */
+      gap: 10px;
+    }
+
+
+    .info-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      width: 22px;
+      height: 22px;
+
+      border: 2px solid #000;
+
+      font-family: "Blackadder ITC", cursive;
+      font-size: 14px;
+      line-height: 1;
+
+      text-decoration: none;
+      color: #000;
+
+      padding: 0;
+      margin: 0;
+    }
+
+    .person-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      width: 22px;
+      height: 22px;
+
+      border: 2px solid #000;
+      background: #fafafa;
+
+      text-decoration: none;
+
+      padding: 0;
+      margin: 0;
+    }
+
+    .person-head {
+      width: 6px;
+      height: 6px;
+      background: #000;
+      border-radius: 50%;
+      margin: 0 0 1px 0;
+      /* remove extra offset */
+    }
+
+    .person-body {
+      width: 10px;
+      height: 6px;
+      background: #000;
+      border-radius: 6px 6px 0 0;
+    }
+
+    /* person SCRIBBLE BORDER (MATCH YOUR SITE) 
+    .person-box::before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border: 2px dashed #000;
+      transform: rotate(6deg);
+      pointer-events: none;
+    }*/
+
+
+    .socials a {
+      color: #111;
+      font-size: 18px;
+      text-decoration: none;
+    }
+
+    .socials a:hover {
+      transform: rotate(-5deg);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .socials {
+      display: flex;
+      gap: 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+
+      <!-- LOGO BOX -->
+      <div class="logo-box dual-border">
+        <img src="STAR logo.jpeg" alt="Art D Hope Logo">
+      </div>
+
+      <!-- BRAND + NAV -->
+      <div class="nav-area">
+        <a href="ADH_Home_Page.html" class="logo-text">Art D Hope</a>
+
+        <nav class="nav-links">
+          <a href="ADH_Home_Page.html">Explore</a>
+          <a href="upload.php">Upload</a>
+          <a href="ADH_Signup.php" class="login-btn dual-border">Login / Sign Up</a>
+        </nav>
+      </div>
+
+    </div>
+  </header>
+
+
+  <section class="hero">
+    <h1>Share Art. <span>Spread Hope.</span></h1>
+    <p>A place to share and discover creative artwork.</p>
+
+    <div class="hero-buttons">      
+      <a href="ADH_Home_Page.html"><button class="explore">EXPLORE ART</button></a>
+      <a href="upload.php"><button>UPLOAD ART</button></a>
+    </div>
+  </section>
+
+  <div class="scribble-divider"></div>
+
+  <section class="categories">
+  <h2>Categories</h2>
+
+  <div class="category-buttons">
+  
+    <a href="ADH_Digital_art.php" class="category-btn">
+      <i class="fa-solid fa-desktop"></i> Digital Art
+    </a>
+
+    <a href="ADH_Paintings.php" class="category-btn">
+      <i class="fa-solid fa-paint-brush"></i> Paintings
+    </a>
+
+    <a href="ADH_Sketches.php" class="category-btn">
+      <i class="fa-solid fa-pencil"></i> Sketches
+    </a>
+
+    <a href="ADH_Photography.php" class="category-btn">
+      <i class="fa-solid fa-camera"></i> Photography
+    </a>
+  </div>
+</section>
+
+
+  <div class="scribble-divider"></div>
+
+  <section class="about">
+    <div>
+      <h2>About Art D Hope</h2>
+      <p>
+        Art D Hope is a community dedicated to sharing creative artwork to inspire hope and positivity.
+        We believe in the power of art to heal, connect, and uplift each other.
+      </p>
+      <p>
+        We believe Art D Hope is a community dedicated to sharing creative artwork to inspire hope and
+        positivity. We believe in the power of art to heal, connect, and uplift each other.
+      </p>
+    </div>
+
+    <div class="photo-frame">
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+      <img src="Art share.png" alt="About Art D Hope">
+    </div>
+  </section>
+  <!-- <section class="hero">...</section> -->
+
+  <div class="scribble-divider"></div>
+
+  <section class="join">
+    <h3>Join Art D Hope and share your creativity.</h3>
+    <div class="btn primary scribble-border"><a href="ADH_Signup.php">Create Account</a></div>
+  </section>
+
+  <footer>
+    <div class="footer-icons">
+        <a href="ADH_Home_Page.html" class="info-box"><b>i</b></a>
+        <a href="ADH_Contact.html" class="person-box">
+            <span class="person-head"></span>
+            <span class="person-body"></span>
+        </a>
+    </div>
+    <span>Thanks for visiting!</span>
+    <div class="socials">
+        <a href="mailto:akyadav151947@gmail.com"><i class="fa-sharp fa-regular fa-envelope"></i></a>
+        <a href="https://www.instagram.com/xx_amit_09_/"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://github.com/Amityadav261103"><i class="fa-brands fa-github"></i></a>
+    </div>
+</footer>
+
+</body>
+
+</html>
